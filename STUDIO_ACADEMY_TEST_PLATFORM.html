@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO ACADEMY — Test Platform</title>
+<style>
+:root{--bg:#080b18;--panel:#111a31;--panel2:#172442;--line:#26375d;--text:#f4f6ff;--muted:#9eaccb;--blue:#5687ff;--purple:#9a72ff;--cyan:#4dd9e8;--green:#39d6a0;--red:#ff6b83;--gold:#ffc766}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 5%,#1c2450 0,transparent 28%),radial-gradient(circle at 0% 80%,#171d43 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-size:20px;box-shadow:0 8px 30px #6e69ff55}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.top-right{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--muted);font-size:13px;background:#10182c}.btn{padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;font-weight:800;box-shadow:0 8px 24px #655bff35;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#1a2745;border:1px solid var(--line);box-shadow:none;color:var(--text)}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--muted)}.btn.danger{background:#54253a;box-shadow:none}.hero{padding:34px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,#151f3cdd,#11182ddd);position:relative;overflow:hidden;margin-bottom:24px}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,#567fff33,#a16cff22);right:-60px;top:-90px}.eyebrow{color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:14px 0}.hero p{max-width:650px;color:var(--muted);line-height:1.7;margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;max-width:620px}.stat{padding:13px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff12}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.subject{padding:18px;text-align:left;background:linear-gradient(145deg,#172442,#111a30);border:1px solid var(--line);border-radius:18px;color:var(--text);min-height:145px;transition:.2s}.subject:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 30px #0004}.subject .emoji{font-size:27px}.subject h3{margin:12px 0 5px;font-size:16px}.subject p{margin:0;color:var(--muted);font-size:12px}.subject .count{float:right;color:var(--cyan);font-size:11px}.layout{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.panel{padding:20px;border:1px solid var(--line);border-radius:20px;background:#111a30eF}.panel h3{margin:0 0 14px}.muted{color:var(--muted)}.hidden{display:none!important}.level-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.level{padding:14px;border-radius:14px;background:#182542;border:1px solid var(--line);color:var(--text);text-align:left}.level.active{border-color:var(--purple);background:#29224d}.level b{display:block;margin-bottom:5px}.level span{font-size:11px;color:var(--muted)}.input{width:100%;background:#0b1326;color:var(--text);border:1px solid var(--line);padding:13px 14px;border-radius:12px;outline:none}.input:focus{border-color:var(--blue)}.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.timer{font-size:20px;font-weight:900;color:var(--gold);background:#332a1b;padding:10px 15px;border-radius:12px}.progress{height:8px;background:#273553;border-radius:99px;overflow:hidden;margin:14px 0 22px}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}.q-number{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1px}.question{font-size:23px;line-height:1.4;margin:12px 0 20px}.answers{display:grid;gap:10px}.answer{padding:15px;border-radius:13px;border:1px solid var(--line);background:#172442;color:var(--text);text-align:left;display:flex;gap:12px;align-items:center}.answer:hover{border-color:var(--blue)}.answer.selected{border-color:var(--purple);background:#29224d}.answer .letter{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#ffffff12;font-weight:800;color:var(--cyan);flex:none}.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.result-score{font-size:54px;font-weight:950;background:linear-gradient(90deg,var(--cyan),var(--purple));background-clip:text;color:transparent}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.result-stat{background:#172442;padding:15px;border:1px solid var(--line);border-radius:14px}.result-stat b{display:block;font-size:22px}.result-stat span{font-size:11px;color:var(--muted)}.review-item{padding:15px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#131f39}.review-item .correct{color:var(--green)}.review-item .wrong{color:var(--red)}.review-item p{margin:8px 0;color:var(--muted);font-size:13px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.footer{text-align:center;color:#7180a3;font-size:11px;padding:32px 0 10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c2b4c;border:1px solid var(--line);padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px #0008;z-index:10}.tag{font-size:11px;padding:5px 9px;border-radius:99px;background:#26375d;color:var(--cyan)}.profile-line{display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));font-weight:900}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:24px}.top{align-items:flex-start}.top-right{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:520px){.wrap{padding:14px}.grid{grid-template-columns:1fr 1fr;gap:9px}.subject{padding:13px;min-height:132px}.hero h1{font-size:34px}.stats{grid-template-columns:1fr 1fr}.level-row{grid-template-columns:1fr}.question{font-size:19px}.result-grid{grid-template-columns:1fr 1fr}.top-right .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">S</div><div>STUDIO ACADEMY<small>TEST PLATFORM</small></div></div>
+  <div class="top-right"><div class="pill" id="userPill">Mehmon</div><button class="btn ghost" onclick="showHistory()">Natijalarim</button></div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="eyebrow">BILIMINGNI SINAB KO‘R</div>
+    <h1>Bilim — sening<br><span style="color:var(--cyan)">eng kuchli imkoniyating.</span></h1>
+    <p>Fan tanla, darajani belgilagin va 15 daqiqada 20 ta savolga javob ber. Har bir fan uchun alohida testlar tayyorlangan.</p>
+    <button class="btn" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">Testni boshlash →</button>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>Fan yo‘nalishi</span></div>
+      <div class="stat"><b>20</b><span>Har bir testda savol</span></div>
+      <div class="stat"><b>15 min</b><span>Test vaqti</span></div>
+    </div>
+  </section>
+  <div class="section-head" id="subjects"><div><h2>Fanlardan birini tanla</h2><p>Har bir fan uchun alohida test mavjud</p></div><span class="tag">8 TA FAN</span></div>
+  <div class="grid" id="subjectGrid"></div>
+  <div class="layout" style="margin-top:18px">
+    <section class="panel"><h3>Test qanday ishlaydi?</h3><p class="muted">1. Fan va darajani tanla. 2. 20 ta savolga javob ber. 3. Test tugagach natijang va to‘g‘ri javoblarni ko‘r.</p><div class="tag">Javoblar test yakunida ko‘rsatiladi</div></section>
+    <section class="panel"><h3>O‘quvchi profili</h3><div class="profile-line"><div class="avatar" id="avatar">M</div><div><b id="profileName">Mehmon</b><div class="muted" style="font-size:12px">Mahalliy demo profil</div></div></div><div style="margin-top:14px"><button class="btn secondary" onclick="changeName()">Ismni o‘zgartirish</button></div></section>
+  </div>
+</main>
+
+<section id="setup" class="hidden">
+  <button class="btn ghost" onclick="goHome()">← Fanlarga qaytish</button>
+  <div class="section-head"><div><h2 id="setupTitle">Fan nomi</h2><p>Test boshlashdan oldin darajani tanla</p></div><span class="tag">20 SAVOL • 15 DAQIQA</span></div>
+  <div class="layout">
+    <div class="panel"><h3>Test darajasi</h3><div class="level-row">
+      <button class="level active" data-level="Oson" onclick="pickLevel(this)"><b>🟢 Oson</b><span>Asosiy tushunchalar</span></button>
+      <button class="level" data-level="O‘rta" onclick="pickLevel(this)"><b>🟡 O‘rta</b><span>Bilimni mustahkamlash</span></button>
+      <button class="level" data-level="Qiyin" onclick="pickLevel(this)"><b>🔴 Qiyin</b><span>Chuqurroq savollar</span></button>
+    </div><p class="muted">Test davomida har bir savol uchun bitta javob tanlanadi. Javoblarni test yakunida ko‘rasan.</p><button class="btn" style="width:100%;margin-top:10px" onclick="startTest()">Testni boshlash →</button></div>
+    <aside class="panel"><h3>Test qoidalari</h3><div class="history-row"><span>Savollar</span><b>20 ta</b></div><div class="history-row"><span>Vaqt</span><b>15:00</b></div><div class="history-row"><span>Darajalar</span><b>3 ta</b></div><div class="history-row"><span>Natija</span><b>Testdan keyin</b></div></aside>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="quiz-head"><div><div class="q-number" id="quizSubject">FAN • DARAJA</div><h2 style="margin:5px 0" id="quizTitle">Test</h2></div><div class="timer" id="timer">15:00</div></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="panel">
+    <div class="q-number" id="qCount">SAVOL 1 / 20</div>
+    <div class="question" id="questionText">Savol matni</div>
+    <div class="answers" id="answers"></div>
+    <div class="quiz-actions"><button class="btn secondary" onclick="prevQuestion()" id="prevBtn">← Oldingi</button><button class="btn" onclick="nextQuestion()" id="nextBtn">Keyingi →</button></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px"><span class="muted" style="font-size:12px">Javoblar avtomatik saqlanadi</span><button class="btn ghost" onclick="finishTest(false)">Testni yakunlash</button></div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="panel" style="text-align:center;padding:30px">
+    <div class="eyebrow">TEST YAKUNLANDI</div><h2 id="resultTitle">Natijang</h2>
+    <div class="result-score" id="scoreText">0%</div><p class="muted" id="resultMessage">Yaxshi urinish!</p>
+    <div class="result-grid"><div class="result-stat"><b id="correctCount">0</b><span>To‘g‘ri</span></div><div class="result-stat"><b id="wrongCount">0</b><span>Noto‘g‘ri</span></div><div class="result-stat"><b id="earnedPoints">0</b><span>Ball</span></div></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="showReview()">Javoblarni ko‘rish</button><button class="btn secondary" onclick="goHome()">Bosh sahifa</button></div>
+  </div>
+  <div id="review" class="panel hidden" style="margin-top:16px"><h3>Javoblar tahlili</h3><div id="reviewList"></div></div>
+</section>
+
+<section id="history" class="hidden">
+  <button class="btn ghost" onclick="goHome()">← Bosh sahifa</button>
+  <div class="section-head"><div><h2>Natijalarim</h2><p>Ushbu brauzerda saqlangan testlar tarixi</p></div></div>
+  <div class="panel"><div id="historyList"></div><button class="btn danger" style="margin-top:16px" onclick="clearHistory()">Tarixni tozalash</button></div>
+</section>
+<div class="footer">© 2026 STUDIO ACADEMY • O‘RGAN. YARAT. RIVOJLAN.</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const subjects=[
+ {id:'html',name:'HTML',icon:'🌐',desc:'Veb-sahifa tuzilishi'},
+ {id:'css',name:'CSS',icon:'🎨',desc:'Dizayn va stillar'},
+ {id:'bootstrap',name:'Bootstrap',icon:'🅱️',desc:'Tayyor veb-komponentlar'},
+ {id:'js',name:'JavaScript',icon:'⚡',desc:'Interaktiv dasturlash'},
+ {id:'git',name:'Git & GitHub',icon:'📦',desc:'Kod va loyihalarni boshqarish'},
+ {id:'russian',name:'Rus tili',icon:'🇷🇺',desc:'So‘zlar va grammatika'},
+ {id:'ai',name:'Sun’iy intellekt',icon:'🤖',desc:'AI asoslari'},
+ {id:'canva',name:'Canva',icon:'🖌️',desc:'Grafik dizayn'}
+];
+// Har bir fan uchun savollar banki. Har darajada alohida 20 savolga mo‘ljallangan.
+const banks={
+html:[
+['HTML nimaning qisqartmasi?',['HyperText Markup Language','HighText Machine Language','Home Tool Markup Language','Hyper Transfer Main Link'],0],
+['HTML hujjati qaysi deklaratsiya bilan boshlanadi?',['<html>','<!DOCTYPE html>','<head>','<body>'],1],
+['Eng katta sarlavha tegi qaysi?',['<h6>','<head>','<h1>','<title>'],2],
+['Paragraf uchun qaysi teg ishlatiladi?',['<p>','<br>','<div>','<span>'],0],
+['Havola yaratish tegi qaysi?',['<link>','<a>','<href>','<url>'],1],
+['Rasm qo‘shish tegi qaysi?',['<picture>','<image>','<img>','<src>'],2],
+['HTML ro‘yxatida tartibli ro‘yxat tegi qaysi?',['<ul>','<li>','<ol>','<list>'],2],
+['Qatorni yangi satrga tushirish tegi qaysi?',['<br>','<hr>','<p>','<tr>'],0],
+['Jadval qatori qaysi teg bilan yoziladi?',['<td>','<tr>','<th>','<table-row>'],1],
+['Sahifa nomi qayerda yoziladi?',['<body>','<footer>','<title>','<main>'],2],
+['HTML izohi qanday yoziladi?',['// izoh','/* izoh */','<!-- izoh -->','## izoh'],2],
+['Matnni qalin ko‘rsatish uchun qaysi teg ishlatiladi?',['<b>','<small>','<sub>','<mark>'],0],
+['Forma yaratish tegi qaysi?',['<input>','<form>','<label>','<button>'],1],
+['Matn kiritish maydoni qaysi teg?',['<textarea>','<text>','<input>','<write>'],2],
+['HTML fayl kengaytmasi odatda qanday?',['.css','.js','.html','.py'],2],
+['Sahifaning ko‘rinadigan qismi qaysi teg ichida?',['<head>','<body>','<meta>','<title>'],1],
+['Ma’lumotli jadval katagi qaysi teg?',['<td>','<tr>','<table>','<thead>'],0],
+['Video joylash uchun qaysi teg mavjud?',['<movie>','<media>','<video>','<mp4>'],2],
+['Ma’noli asosiy kontent tegi qaysi?',['<main>','<bold>','<center>','<contentbox>'],0],
+['Tashqi CSS faylni ulash tegi qaysi?',['<style>','<script>','<css>','<link>'],3]
+],
+css:[
+['CSS nimani boshqaradi?',['Sahifa dizaynini','Serverni','Ma’lumotlar bazasini','Internet tezligini'],0],
+['Matn rangini o‘zgartiruvchi xususiyat?',['font-style','color','background','text-size'],1],
+['Fon rangini belgilash xususiyati?',['bgcolor','color','background-color','fill'],2],
+['Tashqi bo‘shliq qaysi xususiyat?',['padding','margin','border','gap'],1],
+['Ichki bo‘shliq qaysi xususiyat?',['padding','margin','outline','display'],0],
+['Matn o‘lchami qaysi xususiyat bilan?',['text-weight','font-size','font-color','size'],1],
+['Element chegarasi qaysi xususiyat?',['border','outline-color','line','edge'],0],
+['Flex konteynerini yoqish qiymati?',['display:flex','position:flex','flex:display','layout:flex'],0],
+['Elementni markazga tekislashda flex uchun?',['justify-content:center','text-size:center','align:centered','float:center'],0],
+['CSS fayl kengaytmasi?',['.html','.js','.css','.style'],2],
+['ID selektori qaysi belgi bilan boshlanadi?',['.','#','*','@'],1],
+['Class selektori qaysi belgi bilan boshlanadi?',['#','.','&','!'],1],
+['Barcha elementlarni tanlovchi selektor?',['all','body','*','html.all'],2],
+['Burchaklarni yumaloqlash xususiyati?',['border-round','radius','border-radius','corner'],2],
+['Element shaffofligini boshqarish?',['opacity','visibility-size','alpha-text','transparent'],0],
+['Matnni markazga tekislash?',['font-align:center','text-align:center','align-text:middle','center-text'],1],
+['Moslashuvchan dizayn uchun media qoida?',['@screen','@media','@responsive','@device'],1],
+['Elementni yashirish uchun qaysi qiymat?',['display:none','display:hide','visibility:remove','opacity:delete'],0],
+['Grid maketini yoqish?',['display:grid','position:grid','grid:true','layout:grid'],0],
+['CSS kodini HTML ichida yozish tegi?',['<css>','<design>','<style>','<script>'],2]
+],
+bootstrap:[
+['Bootstrap nima?',['CSS framework','Dasturlash tili','Ma’lumotlar bazasi','Operatsion tizim'],0],
+['Bootstrap konteyner klassi qaysi?',['.box','.container','.wrap-all','.bootstrap'],1],
+['Tugma uchun asosiy klass?',['.button','.btn','.click','.press'],1],
+['Moviy asosiy tugma klassi?',['.btn-primary','.btn-blue','.primary-button','.button-main'],0],
+['Bootstrap grid tizimi nechta ustunga asoslangan?',['8','10','12','16'],2],
+['Qator yaratish klassi?',['.line','.row','.column','.grid-row'],1],
+['Ustun klassiga misol?',['.col-md-6','.column-6','.grid-md','.span-six'],0],
+['Navbar komponenti nima uchun?',['Navigatsiya','Video ijro','Rasm tahriri','Ma’lumot saqlash'],0],
+['Modal nima?',['Qalqib chiquvchi oyna','Jadval','Rang turi','Shrift'],0],
+['Bootstrap ikonkalari qaysi to‘plamda?',['Bootstrap Icons','Font HTML','Icon CSS Core','Web Emoji'],0],
+['Responsive dizayn nimani anglatadi?',['Faqat kompyuter','Ekranga moslashish','Faqat telefon','Internetga ulash'],1],
+['Spacing klasslarida m nimani bildiradi?',['Margin','Media','Main','Mode'],0],
+['Spacing klasslarida p nimani bildiradi?',['Position','Padding','Primary','Panel'],1],
+['Yashil muvaffaqiyat rangi klassi?',['.text-green','.text-success','.success-color','.green'],1],
+['Bootstrap CSS faylini ulash uchun nima kerak?',['CSS link','Video teg','Canvas','SQL'],0],
+['Accordion nima?',['Yig‘iladigan kontent paneli','Rasm turi','Shrift','Forma maydoni'],0],
+['Badge komponenti nima uchun?',['Kichik belgi/yorliq','Katta banner','Video','Jadval qatori'],0],
+['Alert komponenti nima?',['Xabar oynasi','Navigatsiya','Rasm','Audio'],0],
+['Bootstrap form-control klassi qayerda ishlatiladi?',['Input maydonida','Rasmda','Sarlavhada','Footerda'],0],
+['Bootstrap JavaScript komponentlari uchun nima kerak bo‘lishi mumkin?',['Bootstrap JS','Python','PHP shart','Photoshop'],0]
+],
+js:[
+['JavaScript asosan nima uchun ishlatiladi?',['Interaktivlik qo‘shish','Faqat rang berish','Rasm chizish','Operatsion tizim'],0],
+['O‘zgaruvchi e’lon qilish kalit so‘zi?',['let','style','html','echo'],0],
+['O‘zgarmas qiymat uchun?',['varr','const','fixed','static'],1],
+['Konsolga chiqarish buyrug‘i?',['print()','console.log()','write.console()','show()'],1],
+['Matn qiymati qanday yoziladi?',['Qo‘shtirnoqda','Faqat qavsda','HTML tegda','Nuqtali vergulda'],0],
+['Teng qiymat va turini tekshiruvchi operator?',['=','==','===','=>'],2],
+['Funksiya e’lon qilish kalit so‘zi?',['function','method','def','funclet'],0],
+['Massiv qaysi qavsda yoziladi?',['{}','[]','()','<>'],1],
+['Obyekt odatda qaysi qavsda yoziladi?',['[]','()','{}','<>'],2],
+['Shart operatori qaysi?',['if','for','let','log'],0],
+['Takrorlash sikli qaysi?',['if','for','const','return'],1],
+['Array uzunligini qaysi xususiyat beradi?',['size','length','count','total'],1],
+['Elementni ID orqali olish usuli?',['getElementById','queryByName','findIdOnly','selectIdTag'],0],
+['DOM nimani anglatadi?',['Document Object Model','Data Order Method','Digital Output Mode','Document Online Map'],0],
+['Bir qatorli izoh belgisi?',['//','<!--','**','##'],0],
+['NaN nimani bildiradi?',['Not a Number','New and Nice','No active Node','Number at Name'],0],
+['Boolean qiymatlar qaysilar?',['yes/no','true/false','on/off text','1/2'],1],
+['Sonni matnga aylantirish usuli?',['toString()','toNumber()','makeText()','stringifyNum()'],0],
+['Matn uzunligini olish?',['text.size','text.length','length(text)','count.text'],1],
+['Brauzer oynasida xabar ko‘rsatish?',['alert()','console()','message.log()','prompt.write()'],0]
+],
+git:[
+['Git nima?',['Versiya nazorati tizimi','Rasm muharriri','Brauzer','Operatsion tizim'],0],
+['GitHub nima?',['Kod loyihalarini joylash va hamkorlik platformasi','Dasturlash tili','Matn muharriri','Antivirus'],0],
+['Yangi Git repozitoriyasini boshlash?',['git start','git init','git new','git create'],1],
+['O‘zgarishlarni stagingga qo‘shish?',['git add','git push','git pull','git open'],0],
+['Commit nima?',['O‘zgarishlar saqlangan qayd','Sayt manzili','Branch nomi','Parol'],0],
+['Commit yaratish buyrug‘i?',['git save','git commit','git upload','git store'],1],
+['GitHubga yuborish buyrug‘i?',['git push','git send','git publish-now','git commit'],0],
+['Masofaviy repodan olish?',['git pull','git add','git init','git status'],0],
+['Holatni ko‘rish buyrug‘i?',['git status','git look','git info-all','git check'],0],
+['Branch nima?',['Alohida ish yo‘nalishi','Rasm formati','Parol','Fayl turi'],0],
+['Repo qisqartmasi nimani anglatadi?',['Repository','Report only','Remote port','Repeat object'],0],
+['README fayli odatda nima uchun?',['Loyiha haqida ma’lumot','Rasm saqlash','Dastur ishga tushirish','Parol saqlash'],0],
+['GitHub Pages nima qiladi?',['Statik saytni joylashtiradi','Video montaj','Kod kompilyatsiya','Email yuborish'],0],
+['.gitignore nima uchun?',['Git kuzatmasligi kerak bo‘lgan fayllar','Sayt dizayni','Rasm sifati','Branchni o‘chirish'],0],
+['GitHubda Pull Request nima?',['O‘zgarishlarni qo‘shishni taklif qilish','Faylni yuklab olish','Hisobni yopish','Parolni almashtirish'],0],
+['Clone buyrug‘i nima qiladi?',['Repo nusxasini oladi','Commitni o‘chiradi','Branch yaratadi','Saytni bezaydi'],0],
+['Merge nima?',['Branchlarni birlashtirish','Faylni nomlash','Repo yaratish','Saytni ochish'],0],
+['GitHub repozitoriyasi ko‘rinishi qanday bo‘lishi mumkin?',['Public yoki Private','Faqat Hidden','Faqat Local','Faqat Offline'],0],
+['Git commit xabarida nima yoziladi?',['O‘zgarish mazmuni','Login paroli','Kompyuter nomi','IP manzil'],0],
+['GitHub akkauntida loyiha qayerda turadi?',['Repositoryda','Trashda','Browser historyda','Downloadsda'],0]
+],
+russian:[
+['“Здравствуйте” so‘zining tarjimasi?',['Salom (rasmiy)','Xayr','Rahmat','Iltimos'],0],
+['“Спасибо” nimani anglatadi?',['Iltimos','Rahmat','Kechirasiz','Salom'],1],
+['“До свидания” tarjimasi?',['Xayr','Salom','Yaxshi tong','Rahmat'],0],
+['“Как дела?” savoliga mos javob?',['Хорошо, спасибо','До завтра','Меня зовут','Пожалуйста'],0],
+['“Меня зовут Анна” nimani anglatadi?',['Mening ismim Anna','Men Annani ko‘raman','Anna qayerda?','Anna bilan xayr'],0],
+['“Доброе утро” tarjimasi?',['Xayrli tong','Xayrli tun','Xayrli kech','Salom'],0],
+['“Пожалуйста” ma’nosi?',['Iltimos / marhamat','Rahmat','Xayr','Kechirasiz'],0],
+['“Извините” tarjimasi?',['Kechirasiz','Rahmat','Salom','Marhamat'],0],
+['“Да” so‘zi nimani anglatadi?',['Yo‘q','Ha','Balki','Rahmat'],1],
+['“Нет” so‘zi nimani anglatadi?',['Ha','Yo‘q','Salom','Xayr'],1],
+['“Книга” so‘zining tarjimasi?',['Daftar','Kitob','Qalam','Stol'],1],
+['“Школа” nimani anglatadi?',['Maktab','Uy','Do‘kon','Ko‘cha'],0],
+['“Вода” tarjimasi?',['Suv','Non','Sut','Choy'],0],
+['“Дом” tarjimasi?',['Uy','Maktab','Bog‘','Mashina'],0],
+['“Мама” so‘zi?',['Ota','Ona','Aka','Singil'],1],
+['“Один, два, три” qaysi sonlar?',['1, 2, 3','2, 3, 4','3, 4, 5','0, 1, 2'],0],
+['“Я ученик” ma’nosi?',['Men o‘quvchiman','Men o‘qituvchiman','Men uyda','Men ketyapman'],0],
+['“Где?” savol so‘zi nimani anglatadi?',['Qachon?','Qayerda?','Nima?','Kim?'],1],
+['“Кто?” savol so‘zi nimani anglatadi?',['Kim?','Qayerda?','Nega?','Qachon?'],0],
+['“Хорошо” tarjimasi?',['Yomon','Yaxshi','Tez','Sekin'],1]
+],
+ai:[
+['AI qisqartmasi nimani anglatadi?',['Artificial Intelligence','Automatic Internet','Advanced Input','Applied Interface'],0],
+['Sun’iy intellekt nima?',['Ma’lumotdan o‘rganib vazifa bajaruvchi tizimlar','Faqat robot tanasi','Internet kabeli','Oddiy monitor'],0],
+['Prompt nima?',['AI ga berilgan ko‘rsatma yoki so‘rov','Kompyuter nomi','Rasm formati','Parol'],0],
+['AI javoblarini nima qilish kerak?',['Tekshirib, baholash','Har doim xatosiz deb qabul qilish','Hech qachon o‘qimaslik','Parol sifatida ishlatish'],0],
+['Generativ AI nima yaratishi mumkin?',['Matn, rasm yoki audio','Faqat elektr','Faqat kabel','Faqat monitor'],0],
+['AI modeliga noto‘g‘ri ma’lumot berilsa nima bo‘lishi mumkin?',['Noto‘g‘ri javob','Har doim mukammal javob','Kompyuter o‘chadi','Internet tezlashadi'],0],
+['Maxfiy ma’lumotlar bilan nima qilish kerak?',['Ehtiyot bo‘lish va ulashmaslik','Hamma AI ga yuborish','Ochiq joyga yozish','Begonalarga berish'],0],
+['AI yordamchisi nima?',['Savollarga javob beruvchi dastur','Printer turi','Monitor kabeli','Klaviatura tugmasi'],0],
+['Rasm yaratish uchun AI ga nima beriladi?',['Tasvir tavsifi/prompt','Faqat telefon raqami','Wi-Fi paroli','Hech narsa'],0],
+['AI har doim to‘g‘ri javob beradimi?',['Yo‘q, tekshirish kerak','Ha, doim','Faqat tunda','Faqat ingliz tilida'],0],
+['Machine Learning nimani anglatadi?',['Mashinali o‘rganish','Kompyuter yig‘ish','Matn terish','Tarmoq kabeli'],0],
+['Chatbot nima?',['Muloqot qiluvchi dastur','Rasm printeri','Operatsion tizim','Qattiq disk'],0],
+['AI dan ta’limda qanday foydalanish mumkin?',['Mavzuni tushunish va mashq qilish','Barcha fikrlashni to‘xtatish','Birovning parolini topish','Faqat o‘yin'],0],
+['Deepfake nima bilan bog‘liq?',['AI yordamida soxta media yaratish','Oddiy kalkulyator','Matn muharriri','Internet tezligi'],0],
+['AI xatolarining sabablaridan biri?',['Ma’lumot cheklangan yoki noto‘g‘ri bo‘lishi','Monitor rangi','Klaviatura turi','Stol balandligi'],0],
+['Yaxshi prompt qanday bo‘ladi?',['Aniq va kontekstli','Juda noaniq','Faqat bitta belgi','Faqat emoji'],0],
+['AI natijasini yaxshilash uchun nima qilish mumkin?',['Aniqroq ko‘rsatma berish','Savolni butunlay olib tashlash','Kompyuterni o‘chirish','Parolni yuborish'],0],
+['AI va inson hamkorligining foydasi?',['Inson tekshiradi, AI yordam beradi','Inson nazorati kerak emas','AI barcha qarorni o‘zi qiladi','Ma’lumot kerak emas'],0],
+['AI etikasi nimani o‘rganadi?',['Mas’uliyatli va adolatli foydalanish','Kompyuter ranglari','Fayl hajmi','Internet kabeli'],0],
+['AI dan foydalanishda mualliflik huquqiga qanday qarash kerak?',['Manbalar va huquqlarni hisobga olish','Boshqalarning ishini o‘ziniki deyish','Hech qachon tekshirmaslik','Har narsani nusxalash'],0]
+],
+canva:[
+['Canva nima?',['Onlayn dizayn platformasi','Dasturlash tili','Brauzer','Operatsion tizim'],0],
+['Canva da dizaynni boshlash uchun nima tanlanadi?',['Shablon yoki bo‘sh dizayn','BIOS','Terminal','Server'],0],
+['Poster nima?',['E’lon yoki targ‘ibot plakati','Jadval formulasi','Audio fayl','Kod parchasi'],0],
+['Canva taqdimoti qaysi maqsadda?',['Slaydlar orqali ma’lumot berish','Sayt serverini sozlash','Kod kompilyatsiya','Email yuborish'],0],
+['Elementlar bo‘limida nimalar bo‘ladi?',['Shakl, ikonka va grafiklar','Faqat parollar','Faqat videolar','Faqat kod'],0],
+['Matn qo‘shish uchun qaysi amal?',['Text / Matn qo‘shish','Export only','Delete page','Lock account'],0],
+['Ranglar uyg‘unligi nima uchun muhim?',['Dizaynni tushunarli va chiroyli qilish','Faylni buzish','Internetni tezlatish','Matnni o‘chirish'],0],
+['PNG formati ko‘pincha nimaga mos?',['Rasm va shaffof fon','Faqat audio','Faqat video','Kod'],0],
+['PDF qachon qulay?',['Hujjatni ulashish va chop etish','Musiqa tinglash','Kod yozish','Internet tarqatish'],0],
+['Shablon nima?',['Oldindan tayyorlangan dizayn namunasi','Parol','Brauzer','Jadval katagi'],0],
+['Logo nima?',['Brend belgisi','Video subtitr','Fayl papkasi','Internet manzili'],0],
+['Kontrast nimani bildiradi?',['Ranglar orasidagi farq','Rasm hajmi','Matn tezligi','Sahifa soni'],0],
+['Shrift tanlashda nimaga e’tibor beriladi?',['O‘qilishi va mosligi','Faqat fayl nomi','Internet tezligi','Monitor modeli'],0],
+['Canva dizaynini yuklab olish uchun qaysi amal?',['Download / Yuklab olish','Restart','Inspect','Refresh'],0],
+['Rasmni kesish amali?',['Crop','Commit','Merge','Prompt'],0],
+['Taqdimotda bitta slayd nimani anglatadi?',['Bitta sahifa','Bitta parol','Bitta sayt','Bitta shrift'],0],
+['Vizual ierarxiya nima?',['Muhim ma’lumotni ko‘zga tashlanadigan qilish','Barcha matnni bir xil yashirish','Rangni o‘chirish','Faylni siqish'],0],
+['Brend ranglari nima?',['Brendga xos ranglar to‘plami','Kompyuter chiroqlari','Tasodifiy kod','Internet sozlamasi'],0],
+['Canva da hamkorlik qilish nimani beradi?',['Birgalikda dizayn ustida ishlash','Kompyuterni o‘chirish','Faylni yo‘qotish','Parolni ko‘rsatish'],0],
+['Dizaynni mobil qurilmaga mos qilish nimani anglatadi?',['Kichik ekranda ham qulay ko‘rinish','Faqat katta monitor','Ranglarni olib tashlash','Faqat chop etish'],0]
+]
+};
+
+let selectedSubject=null, selectedLevel='Oson', currentQuestions=[], answers=[], currentIndex=0, timerId=null, timeLeft=900, lastResult=null;
+const $=id=>document.getElementById(id);
+function getName(){return localStorage.getItem('studioName')||'Mehmon'}
+function updateProfile(){let n=getName();$('userPill').textContent=n;$('profileName').textContent=n;$('avatar').textContent=(n[0]||'M').toUpperCase()}
+function changeName(){let n=prompt('Ismingizni kiriting:',getName());if(n&&n.trim()){localStorage.setItem('studioName',n.trim().slice(0,24));updateProfile();toast('Profil nomi saqlandi')}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+function renderSubjects(){$('subjectGrid').innerHTML=subjects.map(s=>`<button class="subject" onclick="chooseSubject('${s.id}')"><span class="count">20 savol</span><div class="emoji">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p></button>`).join('')}
+function hideAll(){['home','setup','quiz','result','history'].forEach(id=>$(id).classList.add('hidden'))}
+function goHome(){clearInterval(timerId);hideAll();$('home').classList.remove('hidden');$('review').classList.add('hidden')}
+function chooseSubject(id){selectedSubject=subjects.find(s=>s.id===id);$('setupTitle').textContent=selectedSubject.name;hideAll();$('setup').classList.remove('hidden')}
+function pickLevel(btn){document.querySelectorAll('.level').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selectedLevel=btn.dataset.level}
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startTest(){let bank=banks[selectedSubject.id];currentQuestions=shuffle(bank).slice(0,20).map(q=>({q:q[0],opts:q[1],correct:q[2]}));answers=Array(20).fill(null);currentIndex=0;timeLeft=900;hideAll();$('quiz').classList.remove('hidden');renderQuestion();updateTimer();clearInterval(timerId);timerId=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0)finishTest(true)},1000)}
+function updateTimer(){let m=Math.floor(timeLeft/60),s=timeLeft%60;$('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('timer').style.color=timeLeft<=60?'var(--red)':'var(--gold)'}
+function renderQuestion(){let q=currentQuestions[currentIndex];$('quizSubject').textContent=selectedSubject.name.toUpperCase()+' • '+selectedLevel.toUpperCase();$('quizTitle').textContent='Bilimingni sinab ko‘r';$('qCount').textContent=`SAVOL ${currentIndex+1} / 20`;$('questionText').textContent=q.q;$('progressBar').style.width=((currentIndex+1)/20*100)+'%';$('answers').innerHTML=q.opts.map((o,i)=>`<button class="answer ${answers[currentIndex]===i?'selected':''}" onclick="selectAnswer(${i})"><span class="letter">${'ABCD'[i]}</span><span>${escapeHtml(o)}</span></button>`).join('');$('prevBtn').disabled=currentIndex===0;$('prevBtn').style.opacity=currentIndex===0?.4:1;$('nextBtn').textContent=currentIndex===19?'Yakunlash ✓':'Keyingi →'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function selectAnswer(i){answers[currentIndex]=i;renderQuestion()}
+function prevQuestion(){if(currentIndex>0){currentIndex--;renderQuestion()}}
+function nextQuestion(){if(currentIndex<19){currentIndex++;renderQuestion()}else finishTest(false)}
+function finishTest(auto){clearInterval(timerId);let correct=0;currentQuestions.forEach((q,i)=>{if(answers[i]===q.correct)correct++});let wrong=20-correct,percent=Math.round(correct/20*100);lastResult={subject:selectedSubject.name,level:selectedLevel,correct,wrong,percent,date:new Date().toLocaleString('uz-UZ'),questions:currentQuestions,answers:[...answers],auto};let hist=JSON.parse(localStorage.getItem('studioHistory')||'[]');hist.unshift({subject:lastResult.subject,level:lastResult.level,correct,wrong,percent,date:lastResult.date});localStorage.setItem('studioHistory',JSON.stringify(hist.slice(0,50)));$('resultTitle').textContent=selectedSubject.name+' • '+selectedLevel;$('scoreText').textContent=percent+'%';$('correctCount').textContent=correct;$('wrongCount').textContent=wrong;$('earnedPoints').textContent=correct*5;$('resultMessage').textContent=percent>=90?'Ajoyib natija! Juda yaxshi ishlading.':percent>=70?'Yaxshi natija! Yana mashq qilib ko‘r.':percent>=50?'Yaxshi urinish. Bilimingni mustahkamla.':'Mashq qilishda davom et. Keyingi safar yanada yaxshi bo‘ladi.';hideAll();$('result').classList.remove('hidden');$('review').classList.add('hidden');if(auto)toast('Vaqt tugadi. Test yakunlandi.')}
+function showReview(){if(!lastResult)return;let r=lastResult;$('reviewList').innerHTML=r.questions.map((q,i)=>{let ok=r.answers[i]===q.correct;let chosen=r.answers[i]===null?'Javob berilmadi':q.opts[r.answers[i]];return `<div class="review-item"><b>${i+1}. ${escapeHtml(q.q)}</b><p class="${ok?'correct':'wrong'}">${ok?'✓ To‘g‘ri':'✕ Noto‘g‘ri'} — Sizning javobingiz: ${escapeHtml(chosen)}</p><p class="correct">To‘g‘ri javob: ${escapeHtml(q.opts[q.correct])}</p></div>`}).join('');$('review').classList.remove('hidden');$('review').scrollIntoView({behavior:'smooth'})}
+function showHistory(){hideAll();$('history').classList.remove('hidden');let h=JSON.parse(localStorage.getItem('studioHistory')||'[]');$('historyList').innerHTML=h.length?h.map(x=>`<div class="history-row"><div><b>${escapeHtml(x.subject)}</b><div class="muted">${escapeHtml(x.level)} • ${escapeHtml(x.date)}</div></div><b style="color:${x.percent>=70?'var(--green)':'var(--gold)'}">${x.percent}%</b></div>`).join(''):'<p class="muted">Hozircha test natijalari yo‘q. Birinchi testingni boshlagin!</p>'}
+function clearHistory(){if(confirm('Barcha test tarixini o‘chirmoqchimisiz?')){localStorage.removeItem('studioHistory');showHistory();toast('Test tarixi tozalandi')}}
+renderSubjects();updateProfile();
+</script>
+</body>
+</html>
